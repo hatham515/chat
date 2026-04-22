@@ -1,0 +1,78 @@
+/*
+ * username-final-fix.css — الحل النهائي القاطع
+ * ==============================================
+ * يُحمَّل آخر ملف CSS في الصفحة
+ * يحسم حجم الاسم ويمنع اختفاءه نهائياً
+ * لا يتدخل في لون اللمعة
+ */
+
+/* ══════════════════════════════════════════
+   1. حجم الاسم: صغير ثابت في كل الأحوال
+   ══════════════════════════════════════════ */
+#messages-container .username,
+#messages-container .glitter-name,
+#messages-container .glitter-text,
+#messages-container .name-effect-text,
+.msg-fullwidth-bubble .username,
+.msg-fullwidth-bubble .glitter-name,
+.msg-fullwidth-bubble .glitter-text,
+.msg-bubble-header .username,
+.msg-bubble-header .glitter-text,
+.msg-bubble-header .name-effect-text {
+  font-size: 10px !important;
+  line-height: 1.3 !important;
+  font-weight: 700 !important;
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  max-width: 100% !important;
+  word-break: break-word !important;
+}
+
+/* أبناء عنصر الاسم */
+#messages-container .username *,
+#messages-container .glitter-name *,
+.msg-fullwidth-bubble .username *,
+.msg-fullwidth-bubble .glitter-name * {
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: inline !important;
+  overflow: visible !important;
+}
+
+/* ══════════════════════════════════════════
+   2. اللمعة: لا تُلغِ gradient اللون
+   ══════════════════════════════════════════ */
+
+/* أسماء بدون لمعة → لون طبيعي */
+#messages-container .username:not([class*="glitter-1"]):not([class*="glitter-2"]):not([class*="glitter-3"]):not([class*="glitter-4"]):not([class*="glitter-5"]):not([class*="glitter-6"]):not([class*="glitter-7"]):not([class*="glitter-8"]):not([class*="glitter-9"]),
+.msg-fullwidth-bubble .username:not([class*="glitter-1"]):not([class*="glitter-2"]):not([class*="glitter-3"]):not([class*="glitter-4"]):not([class*="glitter-5"]):not([class*="glitter-6"]):not([class*="glitter-7"]):not([class*="glitter-8"]):not([class*="glitter-9"]) {
+  -webkit-text-fill-color: unset !important;
+  background-image: none !important;
+  background-clip: unset !important;
+  -webkit-background-clip: unset !important;
+}
+
+/* أسماء ذات لمعة حقيقية → مرئية دائماً */
+#messages-container .username[class*="glitter-"],
+.msg-fullwidth-bubble .username[class*="glitter-"] {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* ══════════════════════════════════════════
+   3. موبايل: نفس الحجم
+   ══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  #messages-container .username,
+  #messages-container .glitter-name,
+  .msg-fullwidth-bubble .username,
+  .msg-bubble-header .username {
+    font-size: 9px !important;
+    font-weight: 700 !important;
+  }
+}

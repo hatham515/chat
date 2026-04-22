@@ -1,0 +1,136 @@
+:root {\n  --chat-safe-top: env(safe-area-inset-top);\n  --chat-safe-right: env(safe-area-inset-right);\n  --chat-safe-bottom: env(safe-area-inset-bottom);\n  --chat-safe-left: env(safe-area-inset-left);\n  --chat-hotfix-vh: 100dvh;\n}\n\nhtml,\nbody {\n  width: 100% !important;\n  max-width: 100vw !important;\n  min-width: 320px !important;\n  min-height: 100%;\n  height: 100%;\n  margin: 0;\n  padding: 0;\n  overflow-x: hidden !important;\n  background: #ffffff;\n}\n\nbody {\n  position: relative;\n  overscroll-behavior: none;\n}\n\n/* Base structural fixes */\n#login_wrap,\n#chat-app {\n  width: 100% !important;\n  max-width: 100% !important;\n  box-sizing: border-box;\n  min-height: var(--chat-hotfix-vh, 100dvh) !important;\n}\n\n#chat-app {\n  height: var(--chat-hotfix-vh, 100dvh) !important;\n  flex-direction: column !important;\n  overflow: hidden !important;\n}\n\n#chat_head {\n  width: 100% !important;\n  max-width: 100% !important;\n  display: flex !important;\n  align-items: center !important;\n  justify-content: space-between !important;\n  box-sizing: border-box;\n  flex-shrink: 0;\n}\n\n.header-right,\n.header-left {\n  display: flex;\n  align-items: center;\n}\n\n.chat-body {\n  flex: 1 1 auto !important;\n  width: 100% !important;\n  display: flex !important;\n  flex-direction: row !important;\n  overflow: hidden !important;\n  height: 0; /* Let flex control height */\n}\n\n.chat-main {\n  flex: 1 1 auto !important;\n  display: flex !important;\n  flex-direction: column !important;\n  overflow: hidden !important;\n  width: 100% !important;\n  height: 100% !important;\n}\n\n.messages-container {\n  flex: 1 1 auto !important;\n  overflow-x: hidden !important;\n  overflow-y: auto !important;\n  width: 100% !important;\n  box-sizing: border-box;\n}\n\n.input-area {\n  flex-shrink: 0 !important;\n  width: 100% !important;\n  box-sizing: border-box;\n}\n\n.input-row {\n  display: flex !important;\n  align-items: center !important;\n  flex-wrap: nowrap !important;\n  width: 100% !important;\n  box-sizing: border-box;\n}\n\n#message-input {\n  flex: 1 1 auto !important;\n  width: 100% !important;\n  max-width: none !important;\n  min-width: 0 !important; /* allow flex shrink */\n}\n\n/* Ensure text elements don't cause horizontal scroll */\n.msg-wrapper,\n.msg-fullwidth-wrap,\n.msg-fullwidth-bubble,\n.msg-content,\n.msg-text,\n.my_text,\n.pm-msg,\n.pm-bubble {\n  max-width: 100% !important;\n  box-sizing: border-box;\n}\n\n#message-input,\n.msg-text,\n.my_text,\n.pm-msg-text {\n  overflow-wrap: anywhere !important;\n  word-break: break-word !important;\n}\n\n.send-btn,\n.menu-btn-input,\n.masse,\n.frindes2021,\n.newos,\n.icon-btn,\n.header-avatar,\n.emoji-toggle,\n.tools-toggle {\n  flex-shrink: 0 !important;\n}\n\n.hdr-dropdown {\n  width: min(300px, calc(100vw - 16px));\n  max-width: calc(100vw - 16px);\n}\n\n/* Compact Mobile overrides */\nhtml.compact-mobile .sidebar,\nhtml.compact-mobile .rooms-sidebar,\nhtml.compact-mobile .store-sidebar,\nhtml.compact-mobile \n\nhtml.compact-mobile .sidebar {\n  right: 0 !important;\n  transform: translateX(105%) !important;\n}\n\nhtml.compact-mobile .sidebar.open {\n  transform: translateX(0) !important;\n}\n\nhtml.compact-mobile #sidebar-overlay.open,\nhtml.compact-mobile #sidebar-overlay.active {\n  display: block !important;\n}\n\nhtml.compact-mobile #chat_head {\n  min-height: 54px !important;\n  padding-top: calc(8px + var(--chat-safe-top)) !important;\n  padding-right: max(8px, var(--chat-safe-right)) !important;\n  padding-bottom: 8px !important;\n  padding-left: max(8px, var(--chat-safe-left)) !important;\n  gap: 6px !important;\n  box-shadow: 0 1px 8px rgba(15, 23, 42, 0.08) !important;\n}\n\nhtml.compact-mobile .header-right,\nhtml.compact-mobile .header-left {\n  gap: 6px !important;\n}\n\nhtml.compact-mobile .header-avatar {\n  width: 40px !important;\n  height: 40px !important;\n}\n\nhtml.compact-mobile .masse,\nhtml.compact-mobile .frindes2021,\nhtml.compact-mobile .newos,\nhtml.compact-mobile .icon-btn {\n  width: 32px !important;\n  height: 32px !important;\n  min-width: 32px !important;\n  min-height: 32px !important;\n  padding: 0 !important;\n  border-radius: 10px !important;\n  font-size: 15px !important;\n}\n\nhtml.compact-mobile .messages-container {\n  padding: 10px 8px 8px !important;\n  gap: 8px !important;\n}\n\nhtml.compact-mobile .no-messages .icon {\n  font-size: 58px !important;\n}\n\nhtml.compact-mobile .typing-indicator {\n  padding: 8px 10px !important;\n  font-size: 12px !important;\n}\n\nhtml.compact-mobile .input-area {\n  padding-top: 6px !important;\n  padding-right: max(8px, var(--chat-safe-right)) !important;\n  padding-bottom: calc(8px + var(--chat-safe-bottom)) !important;\n  padding-left: max(8px, var(--chat-safe-left)) !important;\n}\n\nhtml.compact-mobile .reply-preview {\n  margin: 0 6px !important;\n  padding: 8px 10px !important;\n}\n\nhtml.compact-mobile .input-row {\n  gap: 6px !important;\n  min-height: 54px !important;\n  padding: 8px 10px !important;\n  border-radius: 24px !important;\n}\n\nhtml.compact-mobile #menu-btn,\nhtml.compact-mobile .menu-btn-input,\nhtml.compact-mobile .char-count {\n  display: none !important;\n}\n\nhtml.compact-mobile .send-btn {\n  width: 40px !important;\n  height: 40px !important;\n  min-width: 40px !important;\n  min-height: 40px !important;\n  font-size: 14px !important;\n}\n\nhtml.compact-mobile .send-btn i {\n  transform: rotate(45deg);\n}\n\nhtml.compact-mobile #message-input {\n  font-size: 16px !important;\n  line-height: 1.2 !important;\n  padding: 0 !important;\n}\n\nhtml.compact-mobile .emoji-toggle,\nhtml.compact-mobile .tools-toggle {\n  width: 26px !important;\n  height: 26px !important;\n  display: flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  font-size: 18px !important;\n}\n\nhtml.compact-mobile .msg-bubble-avatar .member-avatar,\nhtml.compact-mobile .msg-avatar,\nhtml.compact-mobile .member-avatar {\n  width:45px !important;\n  height:45px !important;\n}\n\nhtml.compact-mobile .msg-fullwidth-wrap {\n  gap: 6px !important;\n}\n\nhtml.compact-mobile .msg-bubble-arrow {\n  margin-top: 18px !important;\n}\n\nhtml.compact-mobile .msg-text {\n  font-size: 13px !important;\n  line-height: 1.75 !important;\n}\n\nhtml.compact-mobile .my_text,\nhtml.compact-mobile .msg-fullwidth-bubble {\n  padding: 8px 10px !important;\n}\n\nhtml.compact-mobile .pm-msg {\n  max-width: 92% !important;\n}\n\nhtml.compact-mobile .sidebar-content,\nhtml.compact-mobile .rooms-sidebar .sidebar-content,\nhtml.compact-mobile .store-sidebar-content,\nhtml.compact-mobile \n\n/* Narrow Mobile overrides */\nhtml.compact-mobile.narrow-mobile #chat_head {\n  min-height: 52px !important;\n  padding-top: calc(6px + var(--chat-safe-top)) !important;\n  padding-right: max(8px, var(--chat-safe-right)) !important;\n  padding-bottom: 6px !important;\n  padding-left: max(8px, var(--chat-safe-left)) !important;\n}\n\nhtml.compact-mobile.narrow-mobile .header-right,\nhtml.compact-mobile.narrow-mobile .header-left {\n  gap: 4px !important;\n}\n\nhtml.compact-mobile.narrow-mobile .header-avatar {\n  width: 38px !important;\n  height: 38px !important;\n}\n\nhtml.compact-mobile.narrow-mobile .masse,\nhtml.compact-mobile.narrow-mobile .frindes2021,\nhtml.compact-mobile.narrow-mobile .newos,\nhtml.compact-mobile.narrow-mobile .icon-btn {\n  width: 30px !important;\n  height: 30px !important;\n  min-width: 30px !important;\n  min-height: 30px !important;\n  font-size: 14px !important;\n  border-radius: 9px !important;\n}\n\nhtml.compact-mobile.narrow-mobile .messages-container {\n  padding: 8px 6px 8px !important;\n}\n\nhtml.compact-mobile.narrow-mobile .input-row {\n  gap: 5px !important;\n  min-height: 52px !important;\n  padding: 8px 9px !important;\n}\n\nhtml.compact-mobile.narrow-mobile .send-btn {\n  width: 38px !important;\n  height: 38px !important;\n  min-width: 38px !important;\n  min-height: 38px !important;\n}\n\nhtml.compact-mobile.narrow-mobile .emoji-toggle,\nhtml.compact-mobile.narrow-mobile .tools-toggle {\n  width: 24px !important;\n  height: 24px !important;\n  font-size: 16px !important;\n}\n\nhtml.compact-mobile.narrow-mobile #message-input {\n  font-size: 15px !important;\n}\n\nhtml.compact-mobile.narrow-mobile .msg-text {\n  font-size: 12.5px !important;\n}\n\n/* Fallback media query to ensure older phones without js class get fixed too */\n@media (max-width: 900px) {
+  .sidebar,
+  .rooms-sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    height: var(--chat-hotfix-vh, 100dvh) !important;
+    width: 85% !important;
+    max-width: 280px !important;
+    z-index: 240 !important;
+    transition: transform 0.25s ease !important;
+  }
+  /* ===== تعديل خاص بـ #sidebar فقط - يتغلب على .sidebar ===== */
+  #sidebar {
+    z-index: 10000 !important;
+    top: 0 !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: 100dvh !important;
+    width: 300px !important;
+    max-width: 88vw !important;
+  }\n    transition: transform 0.25s ease !important;\n  }\n  .sidebar {\n    right: 0 !important;\n    transform: translateX(105%) !important;\n  }\n  .sidebar.open {\n    transform: translateX(0) !important;\n  }\n  .rooms-sidebar {\n    left: 0 !important;\n    right: auto !important;\n    transform: translateX(-105%) !important;\n  }\n  .rooms-sidebar.open {\n    transform: translateX(0) !important;\n  }\n  #rooms-sidebar-overlay {\n    display: none;\n    position: fixed !important;\n    inset: 0 !important;\n    background: rgba(0,0,0,0.5) !important;\n    z-index: 239 !important;\n  }\n  #rooms-sidebar-overlay.active,\n  #rooms-sidebar-overlay.open {\n    display: block !important;\n  }\n}\n\n/* ===== إصلاح غلاف الملف الشخصي - الصورة تظهر كاملة ===== */
+
+/* تكبير ارتفاع الغلاف ليظهر الصورة كاملة */
+#profile-container > div:first-child {
+  height: 290px !important;
+  min-height: 290px !important;
+  max-height: 290px !important;
+  background-size: cover !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+}
+
+/* على الشاشات الصغيرة جداً نخفف قليلاً */
+@media (max-width: 400px) {
+  #profile-container > div:first-child {
+    height: 240px !important;
+    min-height: 240px !important;
+    max-height: 240px !important;
+  }
+}
+
+/* ===== رفع الرتبة في رسائل الشات - معطل ===== */
+
+/* ===== رسائل النظام - بدون فقاعة ===== */
+
+/* wrapper رسالة النظام: بلا خلفية ولا ظل، تتوسط */
+.msg-wrapper.system {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 4px 0 !important;
+  margin: 4px auto !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* إخفاء أي عنصر غير نصي داخل رسالة النظام */
+.msg-wrapper.system .msg-fullwidth-wrap,
+.msg-wrapper.system .my_text,
+.msg-wrapper.system .msg-fullwidth-bubble,
+.msg-wrapper.system .msg-bubble,
+.msg-wrapper.system .msg-bubble-avatar,
+.msg-wrapper.system .msg-bubble-arrow,
+.msg-wrapper.system .msg-bubble-header,
+.msg-wrapper.system .member-avatar,
+.msg-wrapper.system .msg-avatar {
+  display: none !important;
+}
+
+/* النص الفعلي لرسالة النظام (.system-msg) */
+.msg-wrapper.system .system-msg {
+  background: rgba(245,158,11,0.07) !important;
+  border: 1px solid rgba(245,158,11,0.15) !important;
+  border-radius: 20px !important;
+  padding: 5px 14px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #92400e !important;
+  text-align: center !important;
+  box-shadow: none !important;
+  display: inline-block !important;
+  max-width: 90% !important;
+  white-space: normal !important;
+  line-height: 1.6 !important;
+  font-family: "Noto Naskh Arabic", "Noto Naskh Arabic UI", Cairo, Almarai, sans-serif !important;
+}
+
+/* وضع ليلي */
+@media (prefers-color-scheme: dark) {
+  .msg-wrapper.system .system-msg {
+    background: rgba(245,158,11,0.1) !important;
+    color: #fbbf24 !important;
+    border-color: rgba(245,158,11,0.25) !important;
+  }
+}
+
+/* ===== رسائل النظام الإدارية - خلفية حمراء + نص أبيض ===== */
+/* الكتم 🔇 | الطرد 🚪 | الحظر 🚫 | الذهب 💰 | الترقية 👑 | التحذير ⚠️ */
+
+/* استخدام JS لإضافة كلاس admin-action عبر MutationObserver */
+.msg-wrapper.system .system-msg.admin-action {
+  background: #dc2626 !important;
+  border: 1px solid #b91c1c !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.25) !important;
+  box-shadow: 0 2px 8px rgba(220,38,38,0.35) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .msg-wrapper.system .system-msg.admin-action {
+    background: #b91c1c !important;
+    color: #ffffff !important;
+    border-color: #991b1b !important;
+    box-shadow: 0 2px 10px rgba(185,28,28,0.45) !important;
+  }
+}
+
+
+* النص الداخلي داخل فقاعة المستوى */
+.level-badge-circle > span {
+  background: inherit;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  font-weight: 900 !important;
+  font-size: 9px !important;
+}
+
+/* ===== Login Page Mobile Fix ===== */\n#login_wrap {\n  width: 100% !important;\n  max-width: 100vw !important;\n  overflow-x: hidden !important;\n  box-sizing: border-box !important;\n  min-height: 100dvh !important;\n  flex-direction: column !important;\n}\n\n#intro_top {\n  width: 100% !important;\n  box-sizing: border-box !important;\n  display: flex !important;\n  flex-direction: column !important;\n  align-items: center !important;\n  justify-content: center !important;\n  padding: 20px 16px !important;\n  flex: 1 !important;\n}\n\n.btable {\n  display: flex !important;\n  flex-direction: column !important;\n  width: 100% !important;\n  align-items: center !important;\n  justify-content: center !important;\n}\n\n.bcell_mid {\n  width: 100% !important;\n  max-width: 420px !important;\n  margin: 0 auto !important;\n  box-sizing: border-box !important;\n}\n\n#login_all {\n  width: 100% !important;\n  max-width: 420px !important;\n  margin: 0 auto !important;\n  box-sizing: border-box !important;\n}\n\n.main_footer {\n  width: 100% !important;\n  box-sizing: border-box !important;\n  overflow-x: hidden !important;\n}\n\n.menu_main_footer ul {\n  padding: 0 !important;\n  margin: 0 !important;\n  width: 100% !important;\n  box-sizing: border-box !important;\n}\n\n@media (max-width: 480px) {\n  #intro_top {\n    padding: 10px 12px !important;\n  }\n  #login_all {\n    border-radius: 14px !important;\n  }\n}\n\n/* Refinements for lists on mobile */\nhtml.compact-mobile #members-list .member-item,\nhtml.compact-mobile #friends-sidebar-list .member-item,\nhtml.compact-mobile #vip-members-list .member-item,\nhtml.compact-mobile #search-results-list .member-item,\n@media (max-width: 900px) {\n  #members-list .member-item,\n  #friends-sidebar-list .member-item,\n  #vip-members-list .member-item,\n  #search-results-list .member-item {\n    display: flex !important;\n    align-items: center !important;\n    direction: rtl !important;\n    width: 100% !important;\n    min-height: 68px !important;\n    margin: 0 0 8px 0 !important;\n    padding: 10px 12px !important;\n    gap: 12px !important;\n    border-radius: 16px !important;\n    background: #ffffff !important;\n    border: 1px solid #dbe4f0 !important;\n    box-shadow: 0 1px 8px rgba(15, 23, 42, 0.05) !important;\n  }\n  #members-list .member-item > .member-avatar,\n  #friends-sidebar-list .member-item > .member-avatar,\n  #vip-members-list .member-item > .member-avatar,\n  #search-results-list .member-item > .member-avatar {\n    width: 48px !important;\n    height: 48px !important;\n    min-width: 48px !important;\n    min-height: 48px !important;\n    margin: 0 !important;\n    flex-shrink: 0 !important;\n  }\n  #members-list .member-item .member-info,\n  #friends-sidebar-list .member-item .member-info,\n  #vip-members-list .member-item .member-info,\n  #search-results-list .member-item .member-info {\n    flex: 1 1 auto !important;\n    width: auto !important;\n  }\n}\n

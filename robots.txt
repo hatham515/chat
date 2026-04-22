@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fakhr-alarab-chat.netlify.app/sitemap.xml

@@ -1,0 +1,365 @@
+/* ===== bubble-layout-patch.css v2 - إصلاح اختفاء الاسم والتمويض =====
+   - إزالة overflow:hidden من msg-bubble-header (كانت تقطع الاسم)
+   - إزالة التعارض بين ألوان الفقاعات
+   ===================================== */
+
+/* --- إلغاء البطاقة الكاملة من .msg-wrapper --- */
+.msg-wrapper:not(.system) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 2px 4px !important;
+  margin-bottom: 4px !important;
+  border-radius: 0 !important;
+}
+
+.msg-wrapper:not(.system):hover {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* --- الحاوية الكاملة: أفاتار + فقاعة --- */
+.msg-fullwidth-wrap {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 0 !important;
+  width: 100% !important;
+  position: relative !important;
+}
+
+/* --- الأفاتار: ثابت في الأعلى دائماً --- */
+.msg-bubble-avatar {
+  flex-shrink: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  align-self: flex-start !important;
+  position: relative !important;
+  z-index: 2 !important;
+  margin-top: 2px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 2px !important;
+  overflow: visible !important;
+}
+/* شارة المستوى فوق الأفاتار */
+.msg-bubble-avatar > .level-badge-circle {
+  order: -1 !important;
+  align-self: center !important;
+  margin-bottom: 2px !important;
+  margin-top: 0 !important;
+  display: flex !important;
+  flex-shrink: 0 !important;
+}
+
+/* --- منطقة الفقاعة --- */
+#chat-app .msg-fullwidth-bubble,
+.msg-fullwidth-bubble {
+  flex: 1 !important;
+  min-width: 0 !important;
+  position: relative !important;
+  background: #f5e6d3 !important;
+  border: 1.5px solid #d4a574 !important;
+  border-radius: 14px !important;
+  border-top-right-radius: 4px !important;
+  border-bottom-right-radius: 14px !important;
+  border-top-left-radius: 4px !important;
+  padding: 4px 10px 4px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
+  margin-right: 8px !important;
+  margin-top: 4px !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+  display: flex !important;
+  flex-direction: column !important;
+  /* مهم: لا overflow:hidden هنا — يسبب تقطع النص */
+  overflow: visible !important;
+}
+
+/* شريط عمودي ملون من الأعلى للأسفل بجانب الأفاتار */
+.msg-fullwidth-bubble::before {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  top: 6px !important;
+  bottom: 6px !important;
+  right: auto !important;
+  left: -4px !important;
+  width: 3px !important;
+  height: auto !important;
+  border: none !important;
+  background: var(--bubble-arrow-bdr, #e2e8f0) !important;
+  border-radius: 2px !important;
+  z-index: 0 !important;
+}
+
+/* إخفاء السهم المثلث القديم */
+.msg-fullwidth-bubble::after {
+  display: none !important;
+}
+
+/* --- هيدر الفقاعة: اسم + رتبة + أزرار ---
+   ★★★ overflow: visible (لا hidden) — هذا كان يُخفي الاسم ★★★ */
+.msg-bubble-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  margin-bottom: 1px !important;
+  flex-wrap: wrap !important;
+  /* مهم جداً: visible وليس hidden */
+  overflow: visible !important;
+  min-width: 0 !important;
+}
+
+/* --- الاسم داخل الفقاعة --- */
+.msg-fullwidth-bubble .username,
+.msg-fullwidth-bubble .glitter-text {
+  font-size:9px !important;
+  font-weight:700 !important;
+  margin-bottom: 2px !important;
+  /* ★ display:inline-block بدلاً من block — يمنع الاختفاء */
+  display: inline-block !important;
+  /* ★ لا overflow:hidden — يسبب اختفاء الاسم مع اللمعة */
+  overflow: visible !important;
+  white-space: normal !important;
+  text-overflow: unset !important;
+  max-width: 100% !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.35 !important;
+  /* تأكيد أن الاسم مرئي دائماً */
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* ===== خطوط الرموز الزخرفية =====
+   تضمن ظهور 𓆩𓆪★⚘✦♔ وكل رموز Unicode
+   تعمل فقط عند غياب inline font-family */
+.msg-fullwidth-bubble .username:not([style*="font-family"]),
+.msg-fullwidth-bubble .glitter-text:not([style*="font-family"]) {
+  font-family: Cairo, Almarai,
+    "Noto Sans Symbols 2", "Noto Sans Symbols",
+    "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans",
+    sans-serif !important;
+}
+
+/* name-effect-text الداخلي */
+.msg-fullwidth-bubble .name-effect-text {
+  font-family: inherit,
+    "Noto Sans Symbols 2", "Noto Sans Symbols",
+    "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans",
+    sans-serif !important;
+  display: inline !important;
+  white-space: inherit !important;
+  overflow: visible !important;
+  /* ★ تأكيد أن النص مرئي */
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* ===== اللمعة: ضمان ظهور الاسم دائماً ===== */
+.msg-fullwidth-bubble .glitter-name .name-effect-text,
+.msg-fullwidth-bubble .glitter-name span,
+.msg-fullwidth-bubble .username.glitter-name .name-effect-text {
+  font-family: inherit,
+    "Noto Sans Symbols 2", "Noto Sans Symbols",
+    "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans",
+    sans-serif !important;
+  display: inline !important;
+  background: inherit !important;
+  background-image: inherit !important;
+  background-size: inherit !important;
+  -webkit-background-clip: inherit !important;
+  background-clip: inherit !important;
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+  /* ★ مرئي دائماً */
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* ★★★ إصلاح اللمعة: عندما يصبح اللون transparent، يجب أن يبقى text-fill-color من gradient ★★★ */
+.msg-fullwidth-bubble .username[style*="background-clip"],
+.msg-fullwidth-bubble .username[style*="-webkit-background-clip"] {
+  /* الاسم لا يختفي مهما كانت قيمة color */
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* --- نص الرسالة --- */
+.msg-fullwidth-bubble .msg-text {
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  margin-top: 1px !important;
+  flex: 1 !important;
+  overflow: visible !important;
+}
+
+/* ===== FOOTER ثابت: الوقت + أيقونة الرد ===== */
+.msg-fullwidth-bubble .msg-footer,
+.msg-fullwidth-bubble .cdate-wrap,
+.msg-fullwidth-bubble .msg-time-row,
+.msg-fullwidth-bubble .msg-bottom-row {
+  display: flex !important;
+  flex-direction: row-reverse !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 5px !important;
+  margin-top: 3px !important;
+  flex-shrink: 0 !important;
+}
+
+/* --- الوقت ثابت في نهاية الـ footer --- */
+.msg-fullwidth-bubble .cdate {
+  font-size: 10px !important;
+  color: #94a3b8 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  order: 2 !important;
+  margin-top: 0 !important;
+  line-height: 1 !important;
+}
+
+/* أيقونة الخيارات داخل الـ footer */
+.msg-fullwidth-bubble img[src*="tlgawy"],
+.msg-fullwidth-bubble .msg-options-btn img[src*="tlgawy"],
+.msg-fullwidth-bubble .msg-action-btn img[src*="tlgawy"] {
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0 !important;
+  order: 1 !important;
+  opacity: 0.55 !important;
+  transition: opacity 0.18s !important;
+  cursor: pointer !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+}
+
+.msg-fullwidth-bubble:hover img[src*="tlgawy"] {
+  opacity: 1 !important;
+}
+
+/* الحاوية الأم لأيقونة خيارات */
+.msg-fullwidth-bubble .msg-options-btn,
+.msg-fullwidth-bubble .msg-action-btn,
+.msg-fullwidth-bubble .msg-menu-btn,
+.msg-fullwidth-bubble [data-msg-action="options"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  order: 1 !important;
+}
+
+/* --- نقل الرتبة لتظهر تحت الأفاتار مباشرة --- */
+.msg-fullwidth-bubble .msg-bubble-header .user-rank,
+.msg-fullwidth-bubble .msg-bubble-header .rank-badge,
+.msg-fullwidth-bubble .msg-bubble-header .member-rank,
+.msg-fullwidth-bubble .msg-bubble-header [class*="rank"],
+.msg-fullwidth-bubble .msg-bubble-header .badge,
+.msg-fullwidth-bubble .msg-bubble-header .user-badge {
+  position: absolute !important;
+  top: 60px !important;
+  right: 0 !important;
+  left: auto !important;
+  width: 55px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  z-index: 3 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+/* --- الاسم ثابت مكانه لا يتحرك --- */
+.msg-fullwidth-bubble .msg-bubble-header .username,
+.msg-fullwidth-bubble .msg-bubble-header .glitter-text,
+.msg-fullwidth-bubble .msg-bubble-header .name-effect-text {
+  position: static !important;
+  top: unset !important;
+}
+
+/* --- رسائل المستخدم الحالي (own) --- */
+.msg-wrapper.own .msg-fullwidth-wrap {
+  flex-direction: row !important;
+}
+
+.msg-wrapper.own .msg-fullwidth-bubble {
+  background: #ede0d4 !important;
+  border-color: #c4956a !important;
+  border-top-right-radius: 4px !important;
+  border-bottom-right-radius: 14px !important;
+  border-top-left-radius: 14px !important;
+  border-bottom-left-radius: 14px !important;
+  margin-right: 8px !important;
+  margin-left: 0 !important;
+}
+
+/* شريط own */
+.msg-wrapper.own .msg-fullwidth-bubble::before {
+  background: var(--bubble-arrow-bdr, #93c5fd) !important;
+}
+
+/* --- إخفاء السهم القديم --- */
+.msg-bubble-arrow,
+.msg-bubble-arrow-boy,
+.msg-bubble-arrow-girl {
+  display: none !important;
+}
+
+/* --- الوضع الليلي --- */
+#chat-app.dark-mode .msg-fullwidth-bubble {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+#chat-app.dark-mode .msg-fullwidth-bubble::before {
+  background: var(--bubble-arrow-bdr, #334155) !important;
+}
+
+#chat-app.dark-mode .msg-wrapper.own .msg-fullwidth-bubble {
+  background: #1a2d4a !important;
+  border-color: #3b82f6 !important;
+}
+#chat-app.dark-mode .msg-wrapper.own .msg-fullwidth-bubble::before {
+  background: var(--bubble-arrow-bdr, #3b82f6) !important;
+}
+
+/* --- موبايل --- */
+@media (max-width: 768px) {
+  .msg-bubble-avatar .member-avatar {
+    width:45px !important;
+    height:45px !important;
+    font-size: 12px !important;
+  }
+
+  .msg-fullwidth-bubble {
+    padding: 4px 8px 4px !important;
+    margin-right: 6px !important;
+  }
+
+  .msg-wrapper.own .msg-fullwidth-bubble {
+    margin-right: 6px !important;
+    margin-left: 0 !important;
+  }
+
+  .msg-fullwidth-bubble .msg-text {
+    font-size: 13px !important;
+  }
+
+  .msg-fullwidth-bubble .username {
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    word-break: break-word !important;
+  }
+}

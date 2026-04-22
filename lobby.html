@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>شات فخر العرب | دردشة عربية مجانية</title>
+<meta name="description" content="دردشة عربية إلتقي بأصدقاء عرب جدد من مختلف أنحاء العالم واستمتع بالدردشة الجماعية بدون تسجيل أو اشتراك مجانًا">
+<meta name="keywords" content="شات فخر العرب, دردشة عربية, شات عربي مجاني">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- الهيدر -->
+<div id="header_full" class="bhead">
+  <div id="wrap_full_header">
+    <div id="main_header" class="out_head headers">
+      <div class="head_logo">
+        <div class="logo_text">شات فخر العرب</div>
+      </div>
+      <div id="empty_top_mob" class="bcell_mid hpad10"></div>
+      <div data-menu="page_main_menu" id="main_mob_menu" class="show_menu menutrig bclick">
+        <div class="glob_av avatar_menu">
+          <i class="fas fa-user-circle" style="font-size: 32px;"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- قائمة المستخدم -->
+<div id="page_main_menu" class="hideall sysmenu float_menu bshadow setdef back_menu">
+  <div class="float_content" id="page_mmcontent">
+    <div class="fmenu_item bhover pmenu_item" onclick="editProfile();">
+      <div class="fmenu_icon">
+        <i class="fa fa-user-circle menui"></i>
+      </div>
+      <div class="fmenu_text">ملفي الشخصي</div>
+    </div>
+    <div class="fmenu_item bhover pmenu_item" onclick="logOut();">
+      <div class="fmenu_icon">
+        <i class="fa fa-sign-out menui"></i>
+      </div>
+      <div class="fmenu_text">خروج</div>
+    </div>
+  </div>
+</div>
+
+<!-- محتوى الصفحة -->
+<div id="page_content">
+  <div id="page_global">
+    <div class="page_indata">
+      <div id="page_wrapper">
+        <!-- عناصر التحكم -->
+        <div class="page_element">
+          <div class="lobby_control">
+            <div class="vpad5">
+              <div class="rtl_elem"></div>
+            </div>
+            <div id="room_filter" class="room_filters tpad10">
+              <div class="room_search bpad5">
+                <input id="search_chat_room" class="full_input hpad15" placeholder="بحث عن غرفة..." />
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- قائمة الغرف -->
+        <div class="page_element">
+          <div id="container_rooms"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

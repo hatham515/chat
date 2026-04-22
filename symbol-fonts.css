@@ -1,0 +1,13 @@
+/* ===== symbol-fonts.css - خطوط الرموز الزخرفية القسرية ===== */
+/* يضمن ظهور رموز مثل ★ ⚘ 𓆩 𓆪 ✦ ♔ في أسماء المستخدمين */
+
+.username,
+.username *,
+.glitter-text,
+.glitter-text *,
+.name-effect-text,
+.name-effect-text *,
+[class*="member-name"],
+[class*="member-name"] * {
+  font-family: inherit, "Noto Sans Symbols 2", "Noto Sans Symbols", "Segoe UI Symbol", "Apple Symbols", sans-serif !important;
+}

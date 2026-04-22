@@ -1,0 +1,293 @@
+/* ===== لمعات الأسماء - متحركة ===== */
+
+/* حركة التلألؤ */
+@keyframes glitter-shimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes glitter-shimmer-fast {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/*
+ * ★★★ القاعدة المهمة:
+ * .glitter-name وحده (بدون رقم) = لا شيء خاص
+ * الشفافية تُطبَّق فقط عندما يوجد .glitter-N (رقم 1-68)
+ * هذا يمنع اختفاء الأسماء التي ليس لها لمعة ★★★
+ */
+.glitter-name {
+  display: inline-block;
+}
+
+/*
+ * ★★★ أهم قاعدة في الملف:
+ * .glitter-name بدون رقم → الاسم مرئي بلونه الأصلي
+ * نستخدم :not() لكل الأرقام لمنع الشفافية
+ */
+.glitter-name:not(.glitter-1):not(.glitter-2):not(.glitter-3):not(.glitter-4):not(.glitter-5):not(.glitter-6):not(.glitter-7):not(.glitter-8):not(.glitter-9):not(.glitter-10):not(.glitter-11):not(.glitter-12):not(.glitter-13):not(.glitter-14):not(.glitter-15):not(.glitter-16):not(.glitter-17):not(.glitter-18):not(.glitter-19):not(.glitter-20):not(.glitter-21):not(.glitter-22):not(.glitter-23):not(.glitter-24):not(.glitter-25):not(.glitter-26):not(.glitter-27):not(.glitter-28):not(.glitter-29):not(.glitter-30):not(.glitter-31):not(.glitter-32):not(.glitter-33):not(.glitter-34):not(.glitter-35):not(.glitter-36):not(.glitter-37):not(.glitter-38):not(.glitter-39):not(.glitter-40):not(.glitter-41):not(.glitter-42):not(.glitter-43):not(.glitter-44):not(.glitter-45):not(.glitter-46):not(.glitter-47):not(.glitter-48):not(.glitter-49):not(.glitter-50):not(.glitter-51):not(.glitter-52):not(.glitter-53):not(.glitter-54):not(.glitter-55):not(.glitter-56):not(.glitter-57):not(.glitter-58):not(.glitter-59):not(.glitter-60):not(.glitter-61):not(.glitter-62):not(.glitter-63):not(.glitter-64):not(.glitter-65):not(.glitter-66):not(.glitter-67):not(.glitter-68) {
+  /* ★ الاسم مرئي دائماً ★ */
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+  background-image: none !important;
+  background-clip: unset !important;
+  -webkit-background-clip: unset !important;
+  background-size: unset !important;
+  animation: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* ===== اللمعات الحقيقية: الشفافية تُطبَّق فقط مع كلاس رقمي ===== */
+.glitter-name.glitter-1,
+.glitter-name.glitter-2,
+.glitter-name.glitter-3,
+.glitter-name.glitter-4,
+.glitter-name.glitter-5,
+.glitter-name.glitter-6,
+.glitter-name.glitter-7,
+.glitter-name.glitter-8,
+.glitter-name.glitter-9,
+.glitter-name.glitter-10,
+.glitter-name.glitter-11,
+.glitter-name.glitter-12,
+.glitter-name.glitter-13,
+.glitter-name.glitter-14,
+.glitter-name.glitter-15,
+.glitter-name.glitter-16,
+.glitter-name.glitter-17,
+.glitter-name.glitter-18,
+.glitter-name.glitter-19,
+.glitter-name.glitter-20,
+.glitter-name.glitter-21,
+.glitter-name.glitter-22,
+.glitter-name.glitter-23,
+.glitter-name.glitter-24,
+.glitter-name.glitter-25,
+.glitter-name.glitter-26,
+.glitter-name.glitter-27,
+.glitter-name.glitter-28,
+.glitter-name.glitter-29,
+.glitter-name.glitter-30,
+.glitter-name.glitter-31,
+.glitter-name.glitter-32,
+.glitter-name.glitter-33,
+.glitter-name.glitter-34,
+.glitter-name.glitter-35,
+.glitter-name.glitter-36,
+.glitter-name.glitter-37,
+.glitter-name.glitter-38,
+.glitter-name.glitter-39,
+.glitter-name.glitter-40,
+.glitter-name.glitter-41,
+.glitter-name.glitter-42,
+.glitter-name.glitter-43,
+.glitter-name.glitter-44,
+.glitter-name.glitter-45,
+.glitter-name.glitter-46,
+.glitter-name.glitter-47,
+.glitter-name.glitter-48,
+.glitter-name.glitter-49,
+.glitter-name.glitter-50,
+.glitter-name.glitter-51,
+.glitter-name.glitter-52,
+.glitter-name.glitter-53,
+.glitter-name.glitter-54,
+.glitter-name.glitter-55,
+.glitter-name.glitter-56,
+.glitter-name.glitter-57,
+.glitter-name.glitter-58,
+.glitter-name.glitter-59,
+.glitter-name.glitter-60,
+.glitter-name.glitter-61,
+.glitter-name.glitter-62,
+.glitter-name.glitter-63,
+.glitter-name.glitter-64,
+.glitter-name.glitter-65,
+.glitter-name.glitter-66,
+.glitter-name.glitter-67,
+.glitter-name.glitter-68 {
+  /* اللمعة الحقيقية: الشفافية تسمح بظهور الـ gradient */
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background-size: 300% 300% !important;
+  animation: glitter-shimmer 3s ease infinite !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* بدون لمعة */
+.glitter-0 {
+  -webkit-background-clip: unset !important;
+  background-clip: unset !important;
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+  background-image: none !important;
+  animation: none !important;
+}
+
+/* 1 - ذهبي لامع */
+.glitter-1 { background-image: linear-gradient(90deg, #f59e0b, #fbbf24, #f59e0b, #fde68a, #f59e0b) !important; }
+/* 2 - وردي فوشيا */
+.glitter-2 { background-image: linear-gradient(90deg, #ec4899, #f472b6, #db2777, #f9a8d4, #ec4899) !important; }
+/* 3 - أزرق سماوي */
+.glitter-3 { background-image: linear-gradient(90deg, #3b82f6, #60a5fa, #2563eb, #93c5fd, #3b82f6) !important; }
+/* 4 - بنفسجي */
+.glitter-4 { background-image: linear-gradient(90deg, #8b5cf6, #a78bfa, #7c3aed, #c4b5fd, #8b5cf6) !important; }
+/* 5 - أخضر زمردي */
+.glitter-5 { background-image: linear-gradient(90deg, #10b981, #34d399, #059669, #6ee7b7, #10b981) !important; }
+/* 6 - أحمر ناري */
+.glitter-6 { background-image: linear-gradient(90deg, #ef4444, #f87171, #dc2626, #fca5a5, #ef4444) !important; }
+/* 7 - برتقالي */
+.glitter-7 { background-image: linear-gradient(90deg, #f97316, #fb923c, #ea580c, #fed7aa, #f97316) !important; }
+/* 8 - سيان */
+.glitter-8 { background-image: linear-gradient(90deg, #06b6d4, #22d3ee, #0891b2, #a5f3fc, #06b6d4) !important; }
+/* 9 - ليموني */
+.glitter-9 { background-image: linear-gradient(90deg, #84cc16, #a3e635, #65a30d, #d9f99d, #84cc16) !important; }
+/* 10 - وردي-بنفسجي */
+.glitter-10 { background-image: linear-gradient(90deg, #ec4899, #8b5cf6, #ec4899, #a78bfa, #ec4899) !important; }
+/* 11 - أزرق-أخضر */
+.glitter-11 { background-image: linear-gradient(90deg, #3b82f6, #10b981, #3b82f6, #34d399, #3b82f6) !important; }
+/* 12 - ذهبي-برتقالي */
+.glitter-12 { background-image: linear-gradient(90deg, #f59e0b, #f97316, #fbbf24, #fb923c, #f59e0b) !important; }
+/* 13 - ليلكي-وردي */
+.glitter-13 { background-image: linear-gradient(90deg, #a855f7, #ec4899, #9333ea, #f472b6, #a855f7) !important; }
+/* 14 - أبيض-فضي */
+.glitter-14 { background-image: linear-gradient(90deg, #e2e8f0, #f8fafc, #cbd5e1, #f1f5f9, #e2e8f0) !important; }
+/* 15 - قرمزي-ذهبي */
+.glitter-15 { background-image: linear-gradient(90deg, #ef4444, #f59e0b, #dc2626, #fbbf24, #ef4444) !important; }
+/* 16 - أزرق-بنفسجي */
+.glitter-16 { background-image: linear-gradient(90deg, #3b82f6, #8b5cf6, #2563eb, #7c3aed, #3b82f6) !important; }
+/* 17 - أخضر-ذهبي */
+.glitter-17 { background-image: linear-gradient(90deg, #10b981, #f59e0b, #059669, #fbbf24, #10b981) !important; }
+/* 18 - وردي-أحمر */
+.glitter-18 { background-image: linear-gradient(90deg, #f472b6, #ef4444, #ec4899, #dc2626, #f472b6) !important; }
+/* 19 - سيان-أزرق */
+.glitter-19 { background-image: linear-gradient(90deg, #06b6d4, #3b82f6, #0891b2, #2563eb, #06b6d4) !important; }
+/* 20 - قوس قزح 1 */
+.glitter-20 { background-image: linear-gradient(90deg, #ef4444, #f97316, #eab308, #22c55e, #3b82f6, #8b5cf6, #ef4444) !important; animation: glitter-shimmer 2s ease infinite !important; }
+/* 21 - قوس قزح 2 */
+.glitter-21 { background-image: linear-gradient(90deg, #8b5cf6, #3b82f6, #22c55e, #eab308, #f97316, #ef4444, #8b5cf6) !important; animation: glitter-shimmer 2s ease infinite !important; }
+/* 22 - ذهبي فاخر */
+.glitter-22 { background-image: linear-gradient(90deg, #92400e, #f59e0b, #fde68a, #f59e0b, #92400e) !important; }
+/* 23 - فضي معدني */
+.glitter-23 { background-image: linear-gradient(90deg, #475569, #94a3b8, #e2e8f0, #94a3b8, #475569) !important; }
+/* 24 - نيون أخضر */
+.glitter-24 { background-image: linear-gradient(90deg, #4ade80, #86efac, #22c55e, #bbf7d0, #4ade80) !important; }
+/* 25 - نيون وردي */
+.glitter-25 { background-image: linear-gradient(90deg, #f472b6, #fbcfe8, #ec4899, #fce7f3, #f472b6) !important; }
+/* 26 - نيون أزرق */
+.glitter-26 { background-image: linear-gradient(90deg, #60a5fa, #bfdbfe, #3b82f6, #dbeafe, #60a5fa) !important; }
+/* 27 - نيون برتقالي */
+.glitter-27 { background-image: linear-gradient(90deg, #fb923c, #fed7aa, #f97316, #ffedd5, #fb923c) !important; }
+/* 28 - نيون بنفسجي */
+.glitter-28 { background-image: linear-gradient(90deg, #a78bfa, #ede9fe, #8b5cf6, #f5f3ff, #a78bfa) !important; }
+/* 29 - لهب ناري */
+.glitter-29 { background-image: linear-gradient(90deg, #7f1d1d, #ef4444, #f97316, #fbbf24, #f97316, #ef4444, #7f1d1d) !important; animation: glitter-shimmer 1.5s ease infinite !important; }
+/* 30 - أمواج البحر */
+.glitter-30 { background-image: linear-gradient(90deg, #164e63, #0891b2, #22d3ee, #0891b2, #164e63) !important; }
+/* 31 - غروب الشمس */
+.glitter-31 { background-image: linear-gradient(90deg, #7c3aed, #ec4899, #f97316, #fbbf24, #f97316, #ec4899, #7c3aed) !important; animation: glitter-shimmer 2s ease infinite !important; }
+/* 32 - شفق قطبي */
+.glitter-32 { background-image: linear-gradient(90deg, #065f46, #10b981, #06b6d4, #3b82f6, #8b5cf6, #10b981, #065f46) !important; animation: glitter-shimmer 2s ease infinite !important; }
+/* 33 - ياقوت */
+.glitter-33 { background-image: linear-gradient(90deg, #be123c, #f43f5e, #fb7185, #f43f5e, #be123c) !important; }
+/* 34 - زمرد */
+.glitter-34 { background-image: linear-gradient(90deg, #064e3b, #10b981, #6ee7b7, #10b981, #064e3b) !important; }
+/* 35 - ياقوت أزرق */
+.glitter-35 { background-image: linear-gradient(90deg, #1e3a8a, #3b82f6, #93c5fd, #3b82f6, #1e3a8a) !important; }
+/* 36 - عقيق */
+.glitter-36 { background-image: linear-gradient(90deg, #78350f, #d97706, #fcd34d, #d97706, #78350f) !important; }
+/* 37 - بلوري */
+.glitter-37 { background-image: linear-gradient(90deg, #e0f2fe, #7dd3fc, #38bdf8, #7dd3fc, #e0f2fe) !important; }
+/* 38 - وردي-ذهبي */
+.glitter-38 { background-image: linear-gradient(90deg, #ec4899, #f59e0b, #f472b6, #fbbf24, #ec4899) !important; }
+/* 39 - أخضر-أزرق نيون */
+.glitter-39 { background-image: linear-gradient(90deg, #22c55e, #06b6d4, #4ade80, #22d3ee, #22c55e) !important; }
+/* 40 - بنفسجي-ذهبي */
+.glitter-40 { background-image: linear-gradient(90deg, #7c3aed, #f59e0b, #8b5cf6, #fbbf24, #7c3aed) !important; }
+/* 41 - وردي-سيان */
+.glitter-41 { background-image: linear-gradient(90deg, #ec4899, #06b6d4, #f472b6, #22d3ee, #ec4899) !important; }
+/* 42 - أحمر-بنفسجي */
+.glitter-42 { background-image: linear-gradient(90deg, #ef4444, #8b5cf6, #f87171, #a78bfa, #ef4444) !important; }
+/* 43 - برتقالي-وردي */
+.glitter-43 { background-image: linear-gradient(90deg, #f97316, #ec4899, #fb923c, #f472b6, #f97316) !important; }
+/* 44 - أزرق-ذهبي */
+.glitter-44 { background-image: linear-gradient(90deg, #2563eb, #f59e0b, #3b82f6, #fbbf24, #2563eb) !important; }
+/* 45 - أخضر-وردي */
+.glitter-45 { background-image: linear-gradient(90deg, #10b981, #ec4899, #34d399, #f472b6, #10b981) !important; }
+/* 46 - لافندر */
+.glitter-46 { background-image: linear-gradient(90deg, #c4b5fd, #a78bfa, #ddd6fe, #8b5cf6, #c4b5fd) !important; }
+/* 47 - برونزي */
+.glitter-47 { background-image: linear-gradient(90deg, #92400e, #b45309, #d97706, #b45309, #92400e) !important; }
+/* 48 - قوس قزح سريع */
+.glitter-48 { background-image: linear-gradient(90deg, #ef4444, #f97316, #eab308, #22c55e, #3b82f6, #8b5cf6, #ef4444) !important; animation: glitter-shimmer-fast 1.2s ease infinite !important; }
+/* 49 - ثلجي */
+.glitter-49 { background-image: linear-gradient(90deg, #bfdbfe, #e0f2fe, #dbeafe, #f0f9ff, #bfdbfe) !important; }
+/* 50 - نار وجليد */
+.glitter-50 { background-image: linear-gradient(90deg, #ef4444, #f97316, #06b6d4, #3b82f6, #ef4444) !important; animation: glitter-shimmer 2s ease infinite !important; }
+/* 51 - ذهبي-أخضر */
+.glitter-51 { background-image: linear-gradient(90deg, #f59e0b, #10b981, #fbbf24, #34d399, #f59e0b) !important; }
+/* 52 - وردي-برتقالي */
+.glitter-52 { background-image: linear-gradient(90deg, #ec4899, #f97316, #f472b6, #fb923c, #ec4899) !important; }
+/* 53 - سماوي عميق */
+.glitter-53 { background-image: linear-gradient(90deg, #0c4a6e, #0369a1, #0ea5e9, #38bdf8, #0ea5e9, #0369a1, #0c4a6e) !important; }
+/* 54 - كرزي */
+.glitter-54 { background-image: linear-gradient(90deg, #881337, #e11d48, #fb7185, #e11d48, #881337) !important; }
+/* 55 - نعناعي */
+.glitter-55 { background-image: linear-gradient(90deg, #d1fae5, #6ee7b7, #34d399, #6ee7b7, #d1fae5) !important; }
+/* 56 - بنفسجي-سيان */
+.glitter-56 { background-image: linear-gradient(90deg, #8b5cf6, #06b6d4, #a78bfa, #22d3ee, #8b5cf6) !important; }
+/* 57 - ذهبي-أحمر */
+.glitter-57 { background-image: linear-gradient(90deg, #f59e0b, #ef4444, #fbbf24, #f87171, #f59e0b) !important; }
+/* 58 - أزرق-نيون سريع */
+.glitter-58 { background-image: linear-gradient(90deg, #1d4ed8, #60a5fa, #bfdbfe, #60a5fa, #1d4ed8) !important; animation: glitter-shimmer-fast 1.5s ease infinite !important; }
+/* 59 - وردي-ليموني */
+.glitter-59 { background-image: linear-gradient(90deg, #ec4899, #84cc16, #f472b6, #a3e635, #ec4899) !important; }
+/* 60 - أرجواني */
+.glitter-60 { background-image: linear-gradient(90deg, #4c1d95, #7c3aed, #c4b5fd, #7c3aed, #4c1d95) !important; }
+/* 61 - شروق الشمس */
+.glitter-61 { background-image: linear-gradient(90deg, #1e3a8a, #7c3aed, #ec4899, #f97316, #fbbf24) !important; animation: glitter-shimmer 2.5s ease infinite !important; }
+/* 62 - حلوى */
+.glitter-62 { background-image: linear-gradient(90deg, #f472b6, #c084fc, #818cf8, #34d399, #f472b6) !important; animation: glitter-shimmer 2s ease infinite !important; }
+/* 63 - نيون متعدد سريع */
+.glitter-63 { background-image: linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6, #fb923c, #22d3ee) !important; animation: glitter-shimmer-fast 1.2s ease infinite !important; }
+/* 64 - ملكي */
+.glitter-64 { background-image: linear-gradient(90deg, #1e1b4b, #4338ca, #818cf8, #c7d2fe, #818cf8, #4338ca, #1e1b4b) !important; }
+/* 65 - أسود فضي */
+.glitter-65 { background-image: linear-gradient(90deg, #020617, #e5e7eb, #111827, #ffffff, #020617) !important; }
+/* 66 - فحمي لامع */
+.glitter-66 { background-image: linear-gradient(90deg, #000000, #9ca3af, #0f172a, #f8fafc, #000000) !important; }
+/* 67 - لؤلؤي أسود */
+.glitter-67 { background-image: linear-gradient(90deg, #111111, #cbd5e1, #1f2937, #ffffff, #111111) !important; }
+/* 68 - جرافيت متوهج */
+.glitter-68 { background-image: linear-gradient(90deg, #030712, #94a3b8, #000000, #e2e8f0, #030712) !important; }
+
+/* ===== أستايل عرض شبكة اللمعات ===== */
+#nc-sparkle-grid .glitter-name,
+.sparkle-grid-preview .glitter-name {
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* كل div.glitter-name داخل زر المربع يملأ المساحة */
+button > div[class*="glitter-"] {
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  -webkit-text-fill-color: initial !important;
+  color: initial !important;
+}
+
+#nc-sparkle-grid::-webkit-scrollbar { width: 4px; }
+#nc-sparkle-grid::-webkit-scrollbar-track { background: #f1f5f9; }
+#nc-sparkle-grid::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+#nc-sparkle-grid button:hover {
+  transform: scale(1.06);
+  border-color: #2563eb !important;
+  box-shadow: 0 2px 6px rgba(37,99,235,0.22);
+}
